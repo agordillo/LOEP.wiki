@@ -1,0 +1,12 @@
+# LOEP
+
+LOEP (Learning Object Evaluation Platform) is an open source web platform developed using Ruby on Rails that aims to facilitate the evaluation of small and self-contained web educational resources, known as Learning Objects, in different scenarios and educational settings by providing a set of tools and technologies and supporting and integrating several evaluation models and quality metrics.  
+
+# Documentation  
+
+* [[LOEP Installation]]
+* [Setting up a LOEP instance: The application_config.yml file](#) _(Coming soon...)_
+* [LOEP API](#) _(Coming soon...)_
+* [How to set up LOEP in the ViSH e-Learning platform](https://github.com/ging/vish/wiki/How-to-set-up-the-Learning-Object-Evaluation-Platform)
+* [[Related projects]]
+* [[FAQ]]
