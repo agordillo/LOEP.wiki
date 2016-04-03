@@ -8,7 +8,7 @@ LOEP (Learning Object Evaluation Platform) is an open source web platform develo
 * [Setting up a LOEP instance: The application_config.yml file](https://github.com/agordillo/LOEP/wiki/Setting-up-a-LOEP-instance:-The-application_config.yml-file)
 * [Available Evaluation Models](https://github.com/agordillo/LOEP/wiki/Available-Evaluation-Models)
 * [Available Quality Metrics](https://github.com/agordillo/LOEP/wiki/Available-Quality-Metrics)
-* [LOEP API](https://github.com/agordillo/LOEP/wiki/LOEP-API)
+* [How to add a new evaluation model](https://github.com/agordillo/LOEP/wiki/How-to-add-a-new-evaluation-model)
 * [How to set up LOEP in the ViSH e-Learning platform](https://github.com/ging/vish/wiki/How-to-set-up-the-Learning-Object-Evaluation-Platform)
 * [[Related projects]]
 * [[FAQ]]
