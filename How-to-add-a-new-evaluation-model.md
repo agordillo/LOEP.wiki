@@ -157,7 +157,7 @@ If the name of the model is "SUS", we should add this name to the _"evmethods"_ 
 development:
   domain: "localhost:8080"
   [...]
-  evmethods: ["LORI v1.5","LOEM","WBLT-S","WBLT-T","...",**"SUS"**]
+  evmethods: ["LORI v1.5","LOEM","WBLT-S","WBLT-T","...","SUS"]
   [...]
 ```  
 
