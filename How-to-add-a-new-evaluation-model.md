@@ -164,7 +164,7 @@ development:
 
 ## <a name="customization">Customization options</a>  
 
-The previous section explains to add a new evaluation model to LOEP. This sections describes the different customization options available in the LOEP framework in order to customize an added evaluation model.   
+The previous section explains how to add a new evaluation model to LOEP. This section describes the different customization options available in the LOEP framework in order to customize an added evaluation model.   
 
 ## <a name="customization_ui">User Interface</a>  
 
