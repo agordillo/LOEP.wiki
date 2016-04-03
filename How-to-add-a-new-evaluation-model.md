@@ -162,6 +162,9 @@ development:
   [...]
 ```  
 
+If we want the new evaluation model to admit external evaluations we also need to include it in the array of the _allow_external_evaluations_ key according to the instructions described in the [Setting up a LOEP instance: The application_config.yml file page](https://github.com/agordillo/LOEP/wiki/Setting-up-a-LOEP-instance:-The-application_config.yml-file).  
+
+
 ## <a name="customization">Customization options</a>  
 
 The previous section explains how to add a new evaluation model to LOEP. This section describes the different customization options available in the LOEP framework in order to customize an added evaluation model.   
