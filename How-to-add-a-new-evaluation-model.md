@@ -1,6 +1,9 @@
 # How to add a new evaluation model
 
  1. <a href="#add">Adding a new evaluation model</a>
+    1. <a href="#add_generate">Generate the evaluation model</a>
+    2. <a href="#add_customize">Customize the module class</a>
+    3. <a href="#add_enable">Enable and configure the new evaluation model</a>
  2. <a href="#customization">Customization options</a>
 
 **********************************************************************
@@ -8,7 +11,7 @@
 
 ## <a name="add">Adding a new evaluation model</a>
 
-### 1. Generate the evaluation model  
+### <a name="add_generate">1. Generate the evaluation model</a>  
 
 The first step to add a new evaluation model is execute the following task:  
 
@@ -56,7 +59,7 @@ ActiveSupport::Inflector.inflections do |inflect|
 end
 ```  
 
-### 2. Customize the module class
+### <a name="add_customize">2. Customize the module class</a>
 After executing the _generate:evmethod_ task a couple of files are automatically generated:  
 * The evaluation module in the _app/models/evaluations_ folder.
 * The evaluation controller in the _app/controllers/evaluations_ folder.  
@@ -69,7 +72,7 @@ app/controllers/evaluations/suses_controller.rb
 ``` 
 
 Next we need to customize the evaluation module file. The controller file does not need to be changed.  
-The content of the evaluation module file (app/models/evaluations/sus.rb in the example of this guide) should be something like this:  
+The default content of the evaluation module file (app/models/evaluations/sus.rb in the example of this guide) should be something like this:  
 
 ```bash
 # encoding: utf-8
@@ -107,12 +110,55 @@ These are all the mandatory methods that the module needs to work on the LOEP pl
 | Method         | Description |
 |:-------------:|:-------------|
 | _init_    | Initialization method. Mandatory. Does not need to be changed. | 
-| _self.getItems_    | Here is the method where all the items of the evaluation model should be defined. See the <a href="evmodel_items">'How to define items for the evaluation model'</a> section for details. | 
-| _self.getScale_    | Defines the scale in which the numeric items should be rated in the model. For instance, if the model requires a 5-point likert scale we should return the [1,5] array in the _getScale_ method. | 
+| _self.getItems_    | Here is the method where all the items of the evaluation model should be defined. See the <a href="#evmodel_items">'How to define items for the evaluation model'</a> section for details. | 
+| _self.getScale_    | Defines the scale in which the numeric items should be rated in the model. For instance, if the model requires a 5-point likert scale we should return the [1,5] array in the _getScale_ method. |  
 
+There are more methods that can be specified in this module for customizing the evaluation model. Check the <a href="#customization">'Customization options'</a> section for details.  
+  
+So, at this point we should define at least the items of the evaluation model and their scale by customizing the _self.getItems_ and _self.getScale_ methods.  
+
+To provide the names and descriptions of the items with internationalization support we can define the values in the corresponding config/locales/*.yml files and use them in the module class:  
+
+```bash
+def self.getItems
+    items = []
+    9.times do |i|
+      items << {
+        :name => I18n.t("evmethods.myevmethod.item" + (i+1).to_s + ".name") + ".",
+        :description => I18n.t("evmethods.myevmethod.item" + (i+1).to_s + ".description"), 
+        :type=> "integer"
+      }
+    end
+    items
+  end
+```
 
 #### <a name="evmodel_items">How to define items for the evaluation model</a>
 
+The _self.getItems_ method of the evaluation module should return an array with all the items of the evaluation model.  
+Each item is defined as an object with the following fields:  
 
+| Item field         | Description |
+|:-------------:|:-------------|
+| _name_    | Name of the item. Mandatory. Any alphanumeric string is valid. | 
+| _type_    | Type of the item. Mandatory. The following types are supported: _"integer"_,_"decimal"_,_"string"_,_"text"_. Depending on the type, the items are displayed, stored and handled in a different way. | 
+| _description_    | A description of the item. Any alphanumeric string is valid. | 
+| _metric_    | For automatic evaluation models only. Defines the metric in charge of calculating the value/score of the item. | 
 
-### Enable and configure the new evaluation model  
+### <a name="add_enable">3. Enable and configure the new evaluation model</a> 
+Finally, we need to enable the new evaluation model in the _config/application_config.yml_ file. Check the [Setting up a LOEP instance: The application_config.yml file page](https://github.com/agordillo/LOEP/wiki/Setting-up-a-LOEP-instance:-The-application_config.yml-file) for more details about this file.  
+
+If the name of the model is "SUS", we should add this name to the _"evmethods"_ key in the following way:  
+
+```xml
+#Copy this file to application_config.yml
+#Configure here all the variables of your LOEP instance.
+
+development:
+  domain: "localhost:8080"
+  [...]
+  evmethods: ["LORI v1.5","LOEM","WBLT-S","WBLT-T","...",**"SUS"**]
+  [...]
+```  
+
+## <a name="customization">Customization options</a>
