@@ -5,6 +5,7 @@
     2. <a href="#add_customize">Customize the module class</a>
     3. <a href="#add_enable">Enable and configure the new evaluation model</a>
  2. <a href="#customization">Customization options</a>
+    1. <a href="#customization_ui">User Interface</a>
 
 **********************************************************************
 
@@ -157,8 +158,42 @@ If the name of the model is "SUS", we should add this name to the _"evmethods"_ 
 development:
   domain: "localhost:8080"
   [...]
-  evmethods: ["LORI v1.5","LOEM","WBLT-S","WBLT-T","...","SUS"]
+  evmethods: ["LORI v1.5","LOEM","WBLT-S","WBLT-T",...,"SUS"]
   [...]
 ```  
 
-## <a name="customization">Customization options</a>
+## <a name="customization">Customization options</a>  
+
+The previous section explains to add a new evaluation model to LOEP. This sections describes the different customization options available in the LOEP framework in order to customize an added evaluation model.   
+
+## <a name="customization_ui">User Interface</a>  
+
+#### Options for customizing the web forms generated automatically  
+
+The _self.getFormOptions_ method in the module class allow to define some extra options for the UI (User Interface):  
+
+```bash
+  def self.getFormOptions
+    {
+      :scaleLegend => {
+        :min => I18n.t("forms.evmethod.low"), 
+        :max => I18n.t("forms.evmethod.high")
+      },
+      :explicitSkipAnswer => {
+        :title => I18n.t("forms.evmethod.na")
+      }
+    }
+  end
+```
+
+| Option         | Description |
+|:-------------:|:-------------|
+| _scaleLegend_    | The text to be displayed in the items of type integer at the ends of the scale on the web forms. Default values are _"Low"_ and _"High"_. Likert scales can use the _I18n.t("forms.evmethod.low_likert")_ and _I18n.t("forms.evmethod.high_likert")_ values. | 
+| _explicitSkipAnswer_    | Disabled by default. If defined allows to include an option to explicitly skip or left in blank an item. | 
+
+#### Use custom web forms  
+
+If an evaluation model requires a particular web form that cannot be generated automatically using the LOEP framework or needs additional user interface features, LOEP allows to include a custom web form.  
+To do that, just create the web form in the file _app/views/evaluations/#{modelName}/_survey.html.erb_, where #{modelName} is the name of the evaluation model pluralized and in lowercase.  
+
+LOEP also provides some features for facilitating the client validation in the web forms as well as other functionalities such as the ajax handling. You can check the 'app/views/evaluations/_form.html.erb' file for details about these features.  
