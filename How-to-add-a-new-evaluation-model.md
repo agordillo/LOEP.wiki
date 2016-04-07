@@ -6,6 +6,7 @@
     3. <a href="#add_enable">Enable and configure the new evaluation model</a>
  2. <a href="#customization">Customization options</a>
     1. <a href="#customization_ui">User Interface</a>
+    2. <a href="#charts">Charts and graphs</a>
 
 **********************************************************************
 
@@ -200,3 +201,9 @@ If an evaluation model requires a particular web form that cannot be generated a
 To do that, just create the web form in the file _app/views/evaluations/#{modelName}/_survey.html.erb_, where #{modelName} is the name of the evaluation model pluralized and in lowercase.  
 
 LOEP also provides some features for facilitating the client validation in the web forms as well as other functionalities such as the ajax handling. You can check the 'app/views/evaluations/_form.html.erb' file for details about these features.  
+
+## <a name="charts">Charts and graphs</a>  
+
+LOEP provides several types of charts and graphs for summarizing the results of the evaluations of the different evaluations methods. An example is displayed below:  
+
+[[/images/LOEPChart.png]]    
