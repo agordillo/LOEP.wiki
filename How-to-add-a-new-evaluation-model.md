@@ -204,6 +204,50 @@ LOEP also provides some features for facilitating the client validation in the w
 
 ## <a name="charts">Charts and graphs</a>  
 
-LOEP provides several types of charts and graphs for summarizing the results of the evaluations of the different evaluations methods. An example is displayed below:  
+LOEP provides several types of charts and graphs for summarizing the results of the evaluations of the different evaluations methods. These same graphs are also used when comparing the evaluations of different Learning Objects and to represent the aggregated statistics. An example is displayed below:  
 
 [[/images/LOEPChart.png]]    
+
+By default a radar chart will be generated showing the average rate for each numeric item. Items will be obtained from the _self.getItems_ method of the module class. If the model has less than three items, a bar chart will be used automatically instead of the radar chart. The default engine for generating the charts and graphs is Rgraph ([http://www.rgraph.net](http://www.rgraph.net)).  
+
+We can customize the graph through the _self.representationData_ method of the module class.  
+Next is displayed the method provided by the LORI evaluation method (in the Evaluations::Lori class):  
+
+```bash
+  def self.representationData(lo)
+    super(lo,Metric.find_by_type("Metrics::LORIAM"))
+  end
+```
+In this case the module just call _super_ (i.e. the _representationData_ method of the parent class) indicating the metric that should be used to calculate the global score in the radar chart. If no metric is specified, LOEP will use any metric available for the evaluation model.  
+
+We can override this method and define a completely new chart. For instance, the following method is used in the SUS model in order to represent the Global SUS Score using a bar chart:  
+```bash
+  def self.representationData(lo)
+    evmethod = Evmethod.find_by_module(self.name)
+    metric = Metric.find_by_name("Global SUS Score")
+    return if metric.nil?
+
+    loSUSscore = lo.scores.find_by_metric_id(metric.id)
+    return if loSUSscore.nil?
+
+    representationData = Hash.new
+    representationData["name"] = lo.name
+    representationData["averageScore"] = loSUSscore.value.to_f.round(2)
+    representationData["iScores"] = [representationData["averageScore"]]
+    representationData["labels"] = [metric.name]
+    representationData["engine"] = "Rgraph"
+    representationData
+  end
+```  
+Notice that we should have the "Global SUS Score" metric to use this representation.  
+  
+If we want to disable all the graphs for an evaluation method, we should define the _self.representationData_ method in its module class and return the _nil_ value:  
+
+```bash
+  def self.representationData(lo,metric=nil)
+    nil
+  end
+```  
+  
+Finally, we can also implement our own engine for rendering the charts and graphs. To do that we should add a new file in the _app/views/evmethods/representations/_ folder with the name _#{engineName}_representation.html.erb_, where _engineName_ is the name of the engine.   
+As a guideline for implementing the new engine, the code of the Rgraph engine is available at _app/views/evmethods/representations/_rgraph_representation.html.erb_.
