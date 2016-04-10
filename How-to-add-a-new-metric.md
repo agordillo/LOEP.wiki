@@ -22,7 +22,7 @@ Specifying the following parameters:
 | Param         | Description |
 |:-------------:|:-------------|
 | _metricName_    | The name of the metric. It can be any alphanumeric string. Mandatory. |
-| _evMethodNames_    | The names of the evaluation methods (separated by commas) of the metric. Usually one method needs to be specified, but metrics based on several evaluation models are also allowed.  |
+| _evMethodNames_    | The names of the evaluation methods (separated by commas) of the metric. Usually one method needs to be specified, but metrics based on several evaluation models are also allowed. Mandatory. |
 | _moduleName_    | This param is optional. Allows to specify the name of the internal Rails class that will handle the metric. By default is obtained based on the _metricName_ param.  |
 
 Thereby, if we want to add a new metric called "My SUS Score" that is based on the SUS evaluation model, we should execute the following:  
@@ -41,8 +41,7 @@ The metric was succesfully generated
 ``` 
 
 ### <a name="add_customize">2. Customize the metric class</a>
-After executing the _generate:metric_ task a new file is automatically generated:  
-* The metric class in the _app/models/metrics_ folder.
+After executing the _generate:metric_ task a new file corresponding to the metric class is automatically generated in the _app/models/metrics_ folder.  
 
 For instance, after executing _bundle exec rake generate:metric["My SUS Score","SUS"]_ the following file is automatically generated:  
 
@@ -69,7 +68,7 @@ These are all the mandatory methods that the module needs to work on the LOEP pl
 
 | Method         | Description |
 |:-------------:|:-------------|
-| _self.getLoScore(evData)_    | It receives the evaluation data for one Learning Object as parameter and should return the score for this Learning Object based on these data according to the metric.  | 
+| _self.getLoScore(evData)_    | It receives as a parameter all the evaluation data for a Learning Object and should return the score for that Learning Object based on the evaluation data according to the metric.  | 
 
 
 ### <a name="add_enable">3. Enable and configure the new metric</a> 
