@@ -79,7 +79,49 @@ Next, a example of the _evData_ param for a Learning Object which recieved two e
     [<Evaluations::Sus id: 3034, user_id: 1, assignment_id: nil, lo_id: 2022, evmethod_id: 6, type: "Evaluations::Sus", completed_at: "2016-04-10 17:13:00", item1: 4, item2: 4, item3: 4, item4: 2, item5: 4, item6: 2, item7: 4, item8: 2, item9: 5, item10: 1, ...>, 
      <Evaluations::Sus id: 3035, user_id: 1, assignment_id: nil, lo_id: 2022, evmethod_id: 6, type: "Evaluations::Sus", completed_at: "2016-04-10 17:25:55", item1: 5, item2: 2, item3: 5, item4: 2, item5: 4, item6: 2, item7: 4, item8: 3, item9: 3, item10: 1,...>],
    :items=>[4.5, 3.0, 4.5, 2.0, 4.0, 2.0, 4.0, 2.5, 4.0, 1.0]}}
-```
+```  
+
+For instance, the following implementation of the _self.getLoScore(evData)_ method, returns the average value of all items as the final score:  
+
+```bash
+def self.getLoScore(evData)
+    loScore = 0
+
+    evMethods = self.getInstance.evmethods
+    evMethods.each do |evmethod|
+      loScoreForEvMethod = 0
+      evData = evData[evmethod.name]
+      items = evData[:items]
+      itemWeight = 1/items.length.to_f
+      scale = evmethod.module.constantize.getScale
+      items.each_with_index do |iScore,i|
+        loScoreForEvMethod += ((iScore-scale[0]) * itemWeight)
+      end
+      loScoreForEvMethod = 10/(scale[1]-scale[0]).to_f * loScoreForEvMethod.to_f
+      loScore += loScoreForEvMethod
+    end
+
+    loScore = loScore/evMethods.length
+    return loScore
+  end
+```  
+
+This common metric (Arithmetic Mean Metric) is provided in the Metrics::AM class (app/models/metrics/am.rb). We can use it for our own metric without copying it in the following way:  
+
+```bash
+# encoding: utf-8
+
+class Metrics::My_sus_score < Metrics::AM
+  #this is for Metrics with type=My_sus_score
+
+  def self.getLoScore(evData)
+    super
+  end
+end
+```  
+This way, the metric "My SUS Score" will calculate the score of a Learning Object as the average value of all items of the SUS evaluation model.  
+There are more examples of metrics implementations in the [app/models/metrics](https://github.com/agordillo/LOEP/tree/master/app/models/metrics) folder.  
+
 
 ### <a name="add_enable">3. Enable and configure the new metric</a> 
 Finally, we need to enable the new metric in the _config/application_config.yml_ file. Check the [Setting up a LOEP instance: The application_config.yml file page](https://github.com/agordillo/LOEP/wiki/Setting-up-a-LOEP-instance:-The-application_config.yml-file) for more details about this file.  
