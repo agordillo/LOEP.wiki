@@ -68,8 +68,18 @@ These are all the mandatory methods that the module needs to work on the LOEP pl
 
 | Method         | Description |
 |:-------------:|:-------------|
-| _self.getLoScore(evData)_    | It receives as a parameter all the evaluation data for a Learning Object and should return the score for that Learning Object based on the evaluation data according to the metric.  | 
+| _self.getLoScore(evData)_    | It receives as a parameter all the evaluation data for a Learning Object and should return the score (as a float value) in a [0,10] scale for that Learning Object based on the evaluation data according to the metric.  | 
 
+The _evData_ param in a hash object where each key is the name of a evaluation method of the metric. In the case of the _"My SUS Score"_ metric of the example this hash will contain only one key with the _SUS_ value. Thereby, _evData["SUS"]_ will contain all the evaluation data belonging to the SUS evaluation model. These data is returned as a hash with two keys: _:evaluations_, which is an array with all the performed evaluations of the Learning Object using the evaluation model, and _:items_, an array with the average value that each item of the evaluation model obtained for this Learning Object.  
+Next, a example of the _evData_ param for a Learning Object which recieved two evaluations with the SUS evaluation model is represented:  
+
+```bash
+{"SUS"=>
+  {:evaluations=>
+    [<Evaluations::Sus id: 3034, user_id: 1, assignment_id: nil, lo_id: 2022, evmethod_id: 6, type: "Evaluations::Sus", completed_at: "2016-04-10 17:13:00", item1: 4, item2: 4, item3: 4, item4: 2, item5: 4, item6: 2, item7: 4, item8: 2, item9: 5, item10: 1, ...>, 
+     <Evaluations::Sus id: 3035, user_id: 1, assignment_id: nil, lo_id: 2022, evmethod_id: 6, type: "Evaluations::Sus", completed_at: "2016-04-10 17:25:55", item1: 5, item2: 2, item3: 5, item4: 2, item5: 4, item6: 2, item7: 4, item8: 3, item9: 3, item10: 1,...>],
+   :items=>[4.5, 3.0, 4.5, 2.0, 4.0, 2.0, 4.0, 2.5, 4.0, 1.0]}}
+```
 
 ### <a name="add_enable">3. Enable and configure the new metric</a> 
 Finally, we need to enable the new metric in the _config/application_config.yml_ file. Check the [Setting up a LOEP instance: The application_config.yml file page](https://github.com/agordillo/LOEP/wiki/Setting-up-a-LOEP-instance:-The-application_config.yml-file) for more details about this file.  
@@ -86,5 +96,3 @@ development:
   metrics: ["LORI Arithmetic Mean","LORI WAM CW",...,"My SUS Score"]
   [...]
 ```  
-
-
