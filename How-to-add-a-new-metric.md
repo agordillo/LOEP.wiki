@@ -4,6 +4,7 @@
     1. <a href="#add_generate">Generate the metric</a>
     2. <a href="#add_customize">Customize the metric class</a>
     3. <a href="#add_enable">Enable and configure the new metric</a>
+    4. <a href="#add_scores">Recalculate scores for the new metric</a>
 
 **********************************************************************
 
@@ -22,7 +23,7 @@ Specifying the following parameters:
 | Param         | Description |
 |:-------------:|:-------------|
 | _metricName_    | The name of the metric. It can be any alphanumeric string. Mandatory. |
-| _evMethodNames_    | The names of the evaluation methods (separated by commas) of the metric. Usually one method needs to be specified, but metrics based on several evaluation models are also allowed. Mandatory. |
+| _evMethodNames_    | The names of the evaluation models (separated by commas) of the metric. Usually one model needs to be specified, but metrics based on several evaluation models are also allowed. Mandatory. |
 | _moduleName_    | This param is optional. Allows to specify the name of the internal Rails class that will handle the metric. By default is obtained based on the _metricName_ param.  |
 
 Thereby, if we want to add a new metric called "My SUS Score" that is based on the SUS evaluation model, we should execute the following:  
@@ -70,7 +71,7 @@ These are all the mandatory methods that the module needs to work on the LOEP pl
 |:-------------:|:-------------|
 | _self.getLoScore(evData)_    | It receives as a parameter all the evaluation data for a Learning Object and should return the score (as a float value) in a [0,10] scale for that Learning Object based on the evaluation data according to the metric.  | 
 
-The _evData_ param in a hash object where each key is the name of a evaluation method of the metric. In the case of the _"My SUS Score"_ metric of the example this hash will contain only one key with the _SUS_ value. Thereby, _evData["SUS"]_ will contain all the evaluation data belonging to the SUS evaluation model. These data is returned as a hash with two keys: _:evaluations_, which is an array with all the performed evaluations of the Learning Object using the evaluation model, and _:items_, an array with the average value that each item of the evaluation model obtained for this Learning Object.  
+The _evData_ param in a hash object where each key is the name of a evaluation model of the metric. In the case of the _"My SUS Score"_ metric of the example this hash will contain only one key with the _SUS_ value. Thereby, _evData["SUS"]_ will contain all the evaluation data belonging to the SUS evaluation model. These data is returned as a hash with two keys: _:evaluations_, which is an array with all the performed evaluations of the Learning Object using the evaluation model, and _:items_, an array with the average value that each item of the evaluation model obtained for this Learning Object.  
 Next, a example of the _evData_ param for a Learning Object which recieved two evaluations with the SUS evaluation model is represented:  
 
 ```bash
@@ -120,6 +121,7 @@ class Metrics::My_sus_score < Metrics::AM
 end
 ```  
 This way, the metric "My SUS Score" will calculate the score of a Learning Object as the average value of all items of the SUS evaluation model.  
+  
 There are more examples of metrics implementations in the [app/models/metrics](https://github.com/agordillo/LOEP/tree/master/app/models/metrics) folder.  
 
 
@@ -138,3 +140,18 @@ development:
   metrics: ["LORI Arithmetic Mean","LORI WAM CW",...,"My SUS Score"]
   [...]
 ```  
+
+### <a name="add_scores">4. Recalculate scores for the new metric</a> 
+At this point after a new evaluation of the corresponding evaluation model is performed for a Learning Object, a score based on the new metric will be automatically calculated and displayed in the LOEP platform. For metrics based on several evaluation models, one evaluation of each of the evaluation models is required. In the example of this guide, after a SUS evaluation is performed a new score will be calculated based on the _"My SUS Score"_ metric. 
+
+Nevertheless, scores for Learning Objects evaluated before the definition and enabling of the metric are not available. We can calculate (or recalculate) these scores with the following task:  
+
+```bash
+bundle exec rake db:populate:scores["metricName",""]
+```  
+
+So, for our example the task will be:  
+```bash
+bundle exec rake db:populate:scores["My SUS Score",""]
+```  
+This task will recalculate (or generate) all scores for the metric _"My SUS Score"_.
