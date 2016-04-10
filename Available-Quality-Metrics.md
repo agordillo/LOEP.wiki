@@ -10,9 +10,9 @@
 | WBLT-S Arithmetic Mean | _"WBLT-S Arithmetic Mean"_ | Arithmetic Mean for the WBLT-S evaluation model. |
 | WBLT-T Arithmetic Mean | _"WBLT-T Arithmetic Mean"_ | Arithmetic Mean for the WBLT-T evaluation model. |
 | LORI WAM CW | _"LORI WAM CW"_ | Weighted Arithmetic Mean for the LORI evaluation model with a set of weights collected from a survey. See [LOEP/app/models/metrics/loriwam1.rb](https://github.com/agordillo/LOEP/blob/master/app/models/metrics/loriwam1.rb) for details.  |
+| SUS Score | _"Global SUS Score"_ | Standardized score for the SUS (System Usability Scale) evaluation model in a [0,10] scale. |
 | LOM Metadata Quality Metric | _"LOM Metadata Quality Metric"_ | A global measure of the metadata quality taking into account the following criteria: Completeness, Coherence, Conformance, Consistency and Findability. |
 | LOM Completeness Metadata Quality Metric | _"LOM Completeness Metadata Quality Metric"_ | A metric that measures the completeness of the metadata. |  
-| SUS Score | _"Global SUS Score"_ | Standardized score for the SUS (System Usability Scale) evaluation model in a [0,10] scale. |
 
 
 There are many more quality metrics available in LOEP.    
