@@ -19,7 +19,7 @@ This task:
 New evaluation models and metrics will be only added if they are enabled in the [application_config.yml file](https://github.com/agordillo/LOEP/wiki/Setting-up-a-LOEP-instance:-The-application_config.yml-file).  
 All available evaluations models and metrics are listed on the followings pages of the wiki: [Available Evaluation Models](https://github.com/agordillo/LOEP/wiki/Available-Evaluation-Models) and [Available Quality Metrics](https://github.com/agordillo/LOEP/wiki/Available-Quality-Metrics).  
 
-No more tasks are needed in order to update a LOEP instances of the latest version.  
+No more tasks are needed in order to update a LOEP instance to the latest version.  
 
 The new features and changes of the new LOEP versions can be seen [here](https://github.com/agordillo/LOEP/milestones).  
 
