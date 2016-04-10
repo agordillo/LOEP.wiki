@@ -1,5 +1,3 @@
-# LOEP Upgrading  
-
 The [LOEP installation](https://github.com/agordillo/LOEP/wiki/LOEP-Installation) section explains how to install a LOEP instance for development.  
 This sections explains how to upgrade a LOEP instance to the latest version of LOEP.  
   
