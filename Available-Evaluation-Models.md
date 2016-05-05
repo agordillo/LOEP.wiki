@@ -11,3 +11,4 @@
 | WBLT Evaluation Scale for Teachers | _"WBLT-T"_ | WBLT-T aims to assess the effectiveness as educational tools of the Learning Objects in the classroom from a teacher’s perspective.  |
 | System Usability Scale | _"SUS"_ | The System Usability Scale (SUS) provides a “quick and dirty”, reliable tool for measuring the usability. It consists of a 10 item questionnaire with five response options.  |
 | Metadata Quality | _"Metadata Quality"_ | This model allows to automatically evaluate the metadata quality of a Learning Object. The current version of LOEP supports the LOM (Learning Object Metadata) standard.  |
+| Interaction Quality | _"Interaction Quality"_ | This model allows to automatically evaluate the quality of the Learning Objects based on the interactions that the end users have with them. The following interactions are considered: time spent, frequency of clicks and permanency rate. |
