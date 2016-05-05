@@ -13,6 +13,7 @@
 | SUS Metric | _"Global SUS Score"_ | It calculates the standardized score for the SUS (System Usability Scale) evaluation model in a [0,10] scale. |
 | LOM Metadata Quality Metric | _"LOM Metadata Quality Metric"_ | A global measure of the metadata quality taking into account the following criteria: Completeness, Coherence, Conformance, Consistency and Findability. |
 | LOM Completeness Metadata Quality Metric | _"LOM Completeness Metadata Quality Metric"_ | A metric that measures the completeness of the metadata. |  
+| Interaction Quality Metric | _"Interaction Quality Metric"_ | A global measure of the quality of a Learning Object taking into account the interactions that the end users have with it. The following interactions are considered: time spent, frequency of clicks and permanency rate. |
 
 
 There are many more quality metrics available in LOEP.    
