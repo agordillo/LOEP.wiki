@@ -83,8 +83,6 @@ This action enables an application registered in LOEP to embed in its website di
 Where _loId_ should be the identifier of the Learning Object within the application. If the param "use_id_loep" is included (with any value), _lo_id_ should be the id of the Learning Object in LOEP.  
 
 A set of parameters need to be included in the `http(s)://domain/los/loId/representation` URL. Besides, some optional parameters can be added.  
-
-evmethods=wblts
   
 | Param        | Description |
 |:-------------|:-------------|
@@ -94,7 +92,7 @@ evmethods=wblts
 | evmethods | A list separated by commas of the evaluation models for which the graphs of results should be provided. The names of the evaluation models should be provided according to the table shown below. **This field is mandatory**. |
 | locale | The language in which the charts will be provided. Possible values: "en" and "es". |
 
-| Evaluation Model | Value in the _evmethods_ param |
+| Evaluation Model | Value in the _evmethods_ field |
 |:-------------|:-------------|
 | "LORI v1.5" | lori |
 | "LOEM" | loem |
