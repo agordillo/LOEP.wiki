@@ -20,10 +20,9 @@ The following table summarizes the methods offered by the API:
 
 | Request        | Description |
 |:-------------|:-------------|
-| GET /api/v1/session_token      | Returns a new session token for the application.|
-| POST /api/v1/session_token      | Returns a new session token for the application. |
-| POST /api/v1/session_token/current      | Returns the last active session token of the application.|
-
+| GET /api/v1/session_token      | Returns a new session token for the application. The data for the session token can be provided in the "session_token" parameter (see table 'Session Token Data').|
+| POST /api/v1/session_token      | Returns a new session token for the application. The data for the session token can be provided in the "session_token" parameter (see table 'Session Token Data'). |
+| POST /api/v1/session_token/current      | Returns the latest active session token of the application. If there are no active session tokens, a new one is created. |
 
 &nbsp;  
 
