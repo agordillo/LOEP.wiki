@@ -39,3 +39,37 @@ All fields are optional.
 | permanent | If true, the session token will never expire. Default value is false. |
 | hours | If the session token is not permanent, _hours_ is the number of hours that the session token will remain active before it expires. Default value is 12. |
 | multiple | If true, the session token can be used to perform multiple evaluations. Otherwise, the session token will be invalidated after its first use. Default value is false. |
+    
+&nbsp;   
+
+## How to use the LOEP session tokens obtained with the API
+
+### Action: "evaluate"
+
+This action enables an application registered in LOEP to embed in its website a web form to allow end users to evaluate Learning Objects. For that, the application should include an `<iframe>` with a URL with the following structure:  
+`http(s)://domain/evaluations/evMethod/embed`  
+
+Where the value of _evMethod_ is one of the following:
+
+| Evaluation Model | _evMethod_ |
+|:-------------|:-------------|
+| "LORI v1.5" | loris |
+| "LOEM" | loems |
+| "WBLT-S" | wbltses |
+| "WBLT-T" | wbltts |
+| "SUS" | suses |
+
+Automatic evaluation models cannot be embedded since they do not have web forms, and they are not intended to be used by human users.  
+
+A set of parameters need to be included in the `http(s)://domain/evaluations/evMethod/embed` URL. Besides, some optional parameters can be added.  
+  
+| Param        | Description |
+|:-------------|:-------------|
+| session_token | Session token obtained by the application through the LOEP Session Token API. **This field is mandatory**. |
+| app_name | Name of the application that generated the session token as registered in LOEP. **This field is mandatory**. |
+| repository | Name of the repository to which the Learning Object belongs as indicated in LOEP. **This field is mandatory**. |
+| lo_id | The identifier of the Learning Object for which the evaluation form is requested. If the param "use_id_loep" is included (with any value), _lo_id_ should be the id of the Learning Object in LOEP. Otherwise, _lo_id_ should be the id of the Learning Object within the application. |
+| id_user_app | Identifier of the user within the application. |
+| ajax | If true, the evaluation will be sent through AJAX. |
+| locale | The language in which the web form of the evaluation will be provided. Possible values: "en" and "es". |
+
