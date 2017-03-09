@@ -1,13 +1,13 @@
 # LOEP Learning Object API
 
 The LOEP Learning Object API is a **REST API** that allows third-party applications to register and manage Learning Objects in a LOEP instance.  
-This documentation belongs to the **version 1.0** of API. 
+This documentation belongs to the **version 1.0** of the API. 
 
 ## Authentication
 
-The LOEP Learning Object API uses HTTP basic authentication (both over HTTP and HTTPs).
+The LOEP Learning Object API uses HTTP basic authentication (which can be used over HTTP or HTTPs).
 The credentials to be included in the _HTTP Authentication Header_ should be: the **name** of the application as registered in LOEP, and the **authentication token** provided by LOEP for such application.  
-An authenticated application only has permissions to manage their own Learning Objects.  
+An authenticated application only has permissions to manage their own Learning Objects (i.e. the Learning Objects that it has registered).  
   
 ## API Specification
 
@@ -35,16 +35,16 @@ The following table summarizes the methods offered by the API:
 |:-------------|:-------------|
 | name | Name of the Learning Object. **This field is mandatory**. |
 | url | The URL (i.e. location) of the Learning Object. **This field is mandatory**. |
-| metadata_url | The URL of the metadata instance that describe the Learning Object. This URL is neccessary to evaluate the metadata quality of the Learning Object. |
+| metadata_url | The URL of the metadata instance that describe the Learning Object. This URL is necessary to evaluate the quality of the metadata of the Learning Object. |
 | repository | The name of the repository (as registered in LOEP) to which the Learning Object belongs. |
 | id_repository | The identifier of the Learning Object within its repository. |
-| scope | Scope in which the Learning Object is going to be available in the LOEP platform. Scope can have three possible values: "Private", "Protected", and "Public". Default value is "Private". |
+| scope | Scope in which the Learning Object is going to be available in the LOEP platform. Scope can have three possible values: "Private", "Protected", and "Public". The default value is "Private". |
 | description | Description of the Learning Object. |
 | tag_list | A list of keywords for the Learning Object. |
 | lanCode | The language code of the Learning Object. Possible values: "en", "es", "de", "nl", "hu", "fr", "it", and "lanot" (for other languages).|
 | lotype | A string containing the type of the Learning Object (e.g. "slideshow"). |
 | technology | A string containing the techhnology in which the Learning Object has been developed (e.g. "html"). |
-| interactions | Learning analytics obtained from the interactions of the Learning Object. These data should be provided according to the data model shown in the table 'Learning Object Interaction Data' |
+| interactions | Learning analytics obtained from the interactions of the Learning Object. These data should be provided according to the data model shown in the table 'Learning Object Interaction Data'. |
 | hasText | "1" if the Learning Object contains text, "0" otherwise. |
 | hasImages | "1" if the Learning Object contains images, "0" otherwise. |
 | hasVideos | "1" if the Learning Object contains videos, "0" otherwise. |
@@ -64,7 +64,7 @@ The following table summarizes the methods offered by the API:
 
 | Field        | Description |
 |:-------------|:-------------|
-| nsamples | The total number of interactions (i.e. samples) from which the learning analytics have been obtained.  |
+| nsamples | The total number of interactions (i.e. samples) from which the learning analytics have been generated.  |
 | interactions | An array with the learning analytics obtained from the Learning Object interactions. |
 | interactions["tlo"] | Average time spent in the Learning Object per learner session, in seconds.  |
 | interactions["permanency_rate"] | Percentage of users that do not abandon the Learning Object in the first 30 seconds.  |
