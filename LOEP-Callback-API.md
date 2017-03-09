@@ -27,3 +27,4 @@ The API should only offer one method:
 | Field        | Description |
 |:-------------|:-------------|
 | name | Name of the Learning Object.|
+| ... | ...|
