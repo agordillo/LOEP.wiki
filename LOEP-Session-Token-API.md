@@ -37,5 +37,5 @@ All fields are optional.
 | lo_id_repository | Identifier within the application of the Learning Object over which the action (evaluate/showchart) can be performed. For instance, if _action_ is "evaluate" and the _lo_id_repository_ field is provided, the session token will only allow to evaluate the Learning Object with such identifier. |
 | evmethod_name | Name of the evaluation model for which the action is allowed. For instance, if _action_ is "evaluate" and _evmethod_name_ is wblts, the session token will only allow to perform evaluations according to the WBLT-S evaluation model. This field can be combined with the _lo_id_repository_ field.|
 | permanent | If true, the session token will never expire. Default value is false. |
-| hours | If the session token is not permanent, _hours_ is the number of hours that the session token will remain active before expires. Default value is 12. |
+| hours | If the session token is not permanent, _hours_ is the number of hours that the session token will remain active before it expires. Default value is 12. |
 | multiple | If true, the session token can be used to perform multiple evaluations. Otherwise, the session token will be invalidated after its first use. Default value is false. |
