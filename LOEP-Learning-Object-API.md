@@ -68,4 +68,12 @@ The following table summarizes the methods offered by the API:
 | interactions | An array with the learning analytics obtained from the Learning Object interactions. |
 | interactions["tlo"] | Average time spent in the Learning Object per learner session, in seconds.  |
 | interactions["permanency_rate"] | Percentage of users that do not abandon the Learning Object in the first 30 seconds.  |
-| interactions["nclicks"] | Average number of mouse clicks per learner session.  |
+| interactions["nclicks"] | Average number of mouse clicks per learner session.  |  
+  
+&nbsp;  
+  
+## Ruby LOEP Learning Object API
+
+LOEP provides a Ruby API that can by used by third-party server applications to use several methods of the LOEP Learning Object API.
+
+This API can be found at: [https://github.com/ging/vish/blob/master/app/models/loep.rb](https://github.com/ging/vish/blob/master/app/models/loep.rb).  
