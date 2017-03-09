@@ -22,8 +22,8 @@ The following table summarizes the methods offered by the API:
 |:-------------|:-------------|
 | GET /api/v1/los      | Returns all the Learning Objects registered by the application in the LOEP instance.|
 | GET /api/v1/los/:id      | Returns the Learning Object with id _:id_ registered by the application in the LOEP instance.|
-| POST /api/v1/los      | Registers a new Learning Object in the LOEP instance. The different data that should or can be specified for a Learning Object are listed in the table 'Learning Object Data'.|
-| PUT /api/v1/los/:id      | Updates the Learning Object with id _:id_ registered by the application in the LOEP instance. The different data that can be specified for a Learning Object are listed in the table 'Learning Object Data'.|
+| POST /api/v1/los      | Registers a new Learning Object in the LOEP instance. The different data that should or can be specified for a Learning Object in the "lo" param are listed in the table 'Learning Object Data'.|
+| PUT /api/v1/los/:id      | Updates the Learning Object with id _:id_ registered by the application in the LOEP instance. The different data that can be specified for a Learning Object in the "lo" param are listed in the table 'Learning Object Data'.|
 | DELETE /api/v1/los/:id      | Deletes the Learning Object with id _:id_ registered by the application in the LOEP instance.|
 
 
