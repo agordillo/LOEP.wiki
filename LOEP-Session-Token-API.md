@@ -65,11 +65,11 @@ A set of parameters need to be included in the `http(s)://domain/evaluations/evM
   
 | Param        | Description |
 |:-------------|:-------------|
-| session_token | Session token obtained by the application through the LOEP Session Token API. **This field is mandatory**. |
+| session_token | The session token obtained by the application through the LOEP Session Token API. **This field is mandatory**. |
 | app_name | Name of the application that generated the session token as registered in LOEP. **This field is mandatory**. |
 | repository | Name of the repository to which the Learning Object belongs as indicated in LOEP. **This field is mandatory**. |
-| lo_id | The identifier of the Learning Object for which the evaluation form is requested. If the param "use_id_loep" is included (with any value), _lo_id_ should be the id of the Learning Object in LOEP. Otherwise, _lo_id_ should be the id of the Learning Object within the application. |
-| id_user_app | Identifier of the user within the application. |
+| lo_id | The identifier of the Learning Object for which the evaluation form is requested. If the param "use_id_loep" is included (with any value), _lo_id_ should be the id of the Learning Object in LOEP. Otherwise, _lo_id_ should be the id of the Learning Object within the application. **This field is mandatory**. |
+| id_user_app | Identifier of the user within the application (only for logged users). |
 | ajax | If true, the evaluation will be sent through AJAX. |
 | locale | The language in which the web form of the evaluation will be provided. Possible values: "en" and "es". |
 
