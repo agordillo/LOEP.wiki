@@ -33,12 +33,13 @@ The following table summarizes the methods offered by the API:
 
 | Field        | Description |
 |:-------------|:-------------|
+| name | Name of the Learning Object. **This field is mandatory**. |
+| url | The URL (i.e. location) of the Learning Object. **This field is mandatory**. |
+| metadata_url | The URL of the metadata instance that describe the Learning Object. This URL is neccessary to evaluate the metadata quality of the Learning Object. |
 | repository | The name of the repository (as registered in LOEP) to which the Learning Object belongs. |
 | id_repository | The identifier of the Learning Object within its repository. |
-| name | Name of the Learning Object. This field is mandatory. |
+| scope | Scope in which the Learning Object is going to be available in the LOEP platform. Scope can have three possible values: "Private", "Protected", and "Public". Default value is "Private". |
 | description | Description of the Learning Object. |
-| url | The URL (i.e. location) of the Learning Object. This field is mandatory. |
-| metadata_url | The URL of the metadata instance that describe the Learning Object. This URL is neccessary to evaluate the metadata quality of the Learning Object. |
 | tag_list | A list of keywords for the Learning Object. |
 | lanCode | The language code of the Learning Object. Possible values: "en", "es", "de", "nl", "hu", "fr", "it", and "lanot" (for other languages).|
 | lotype | A string containing the type of the Learning Object (e.g. "slideshow"). |
