@@ -101,3 +101,21 @@ A set of parameters need to be included in the `http(s)://domain/los/loId/repres
 | "SUS" | sus |
 | "Metadata Quality" | metadata |
 | "Interaction Quality" | qinteraction |
+
+
+&nbsp;   
+
+## JavaScript LOEP Session Token API
+
+LOEP provides a JavaScript API that can by used by third-party web client applications to request session tokens to an application registered in LOEP and used these tokens to perform all possible actions: "evaluate" and "showchart".  
+
+The JavaScript API can be downloaded from [https://github.com/ging/vish/blob/master/vendor/assets/javascript/loep.js](https://github.com/ging/vish/blob/master/vendor/assets/javascript/loep.js).  
+
+&nbsp;  
+
+## Ruby LOEP Session Token API
+
+LOEP also provides a Ruby API that can by used by third-party server applications to request session tokens to a LOEP instance through the LOEP Session Token API.  
+This API can be found at: [https://github.com/ging/vish/blob/master/app/models/loep.rb](https://github.com/ging/vish/blob/master/app/models/loep.rb).  
+
+An example of how to implement an token provider in a Ruby on Rails application using this Ruby API can be found at: [https://github.com/ging/vish/blob/master/app/controllers/loep/session_token_controller.rb](https://github.com/ging/vish/blob/master/app/controllers/loep/session_token_controller.rb).
