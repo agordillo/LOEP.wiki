@@ -40,19 +40,19 @@ The following table summarizes the methods offered by the API:
 | url | The URL (i.e. location) of the Learning Object. This field is mandatory. |
 | metadata_url | The URL of the metadata instance that describe the Learning Object. This URL is neccessary to evaluate the metadata quality of the Learning Object. |
 | tag_list | A list of keywords for the Learning Object. |
-| lanCode | The language code of the Learning Object. |
-| lotype | . |
-| technology | . |
+| lanCode | The language code of the Learning Object. Possible values: "en", "es", "de", "nl", "hu", "fr", "it", and "lanot" (for other languages).|
+| lotype | A string containing the type of the Learning Object (e.g. "slideshow"). |
+| technology | A string containing the techhnology in which the Learning Object has been developed (e.g. "html"). |
 | interactions | Interactions of the Learning Object. Data for the interactions should be provided according to the data model shown in the table Learning Object Interaction Data |
-| hasText | . |
-| hasImages | . |
-| hasVideos | . |
-| hasAudios | . |
-| hasQuizzes | . |
-| hasWebs | . |
-| hasFlashObjects | . |
-| hasApplets | . |
-| hasDocuments | . |
-| hasFlashcards | . |
-| hasVirtualTours | . |
-| hasEnrichedVideos | . |
+| hasText | "1" if the Learning Object contains text, "0" otherwise. |
+| hasImages | "1" if the Learning Object contains images, "0" otherwise. |
+| hasVideos | "1" if the Learning Object contains videos, "0" otherwise. |
+| hasAudios | "1" if the Learning Object contains audios, "0" otherwise. |
+| hasQuizzes | "1" if the Learning Object contains quizzes or questions, "0" otherwise. |
+| hasWebs | "1" if the Learning Object contains websites, "0" otherwise. |
+| hasFlashObjects | "1" if the Learning Object contains flash objects, "0" otherwise. |
+| hasApplets | "1" if the Learning Object contains applets, "0" otherwise. |
+| hasDocuments | "1" if the Learning Object contains documents, "0" otherwise. |
+| hasFlashcards | "1" if the Learning Object contains Flashcards, "0" otherwise. |
+| hasVirtualTours | "1" if the Learning Object contains Virtual Tours, "0" otherwise. |
+| hasEnrichedVideos | "1" if the Learning Object contains Enriched Videos, "0" otherwise. |
