@@ -73,3 +73,31 @@ A set of parameters need to be included in the `http(s)://domain/evaluations/evM
 | ajax | If true, the evaluation will be sent through AJAX. |
 | locale | The language in which the web form of the evaluation will be provided. Possible values: "en" and "es". |
 
+&nbsp;  
+
+### Action: "showchart"
+
+This action enables an application registered in LOEP to embed in its website different charts to display the results of the evaluations of the Learning Objects. For that, the application should include an `<iframe>` with a URL with the following structure:  
+`http(s)://domain/los/loId/representation`
+
+Where _loId_ should be the identifier of the Learning Object within the application. If the param "use_id_loep" is included (with any value), _lo_id_ should be the id of the Learning Object in LOEP.  
+
+A set of parameters need to be included in the `http(s)://domain/los/loId/representation` URL. Besides, some optional parameters can be added.  
+
+evmethods=wblts
+  
+| Param        | Description |
+|:-------------|:-------------|
+| session_token | The session token obtained by the application through the LOEP Session Token API. **This field is mandatory**. |
+| app_name | Name of the application that generated the session token as registered in LOEP. **This field is mandatory**. |
+| repository | Name of the repository to which the Learning Object belongs as indicated in LOEP. **This field is mandatory**. |
+| evmethods | A list separated by commas of the evaluation models for which the graphs of results should be provided. The names of the evaluation models should be provided according to the table shown below. **This field is mandatory**. |
+| locale | The language in which the charts will be provided. Possible values: "en" and "es". |
+
+| Evaluation Model | Value in the _evmethods_ param |
+|:-------------|:-------------|
+| "LORI v1.5" | lori |
+| "LOEM" | loem |
+| "WBLT-S" | wblts |
+| "WBLT-T" | wblt |
+| "SUS" | sus |
