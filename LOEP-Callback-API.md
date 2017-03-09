@@ -20,7 +20,7 @@ The API should only offer one method:
 
 | Request      | Description |
 |:-------------|:-------------|
-| `PUT /los/:id` | The LOEP instance provides new information about the Learning Object whose identifier in the application is _:id_. All the information about the Learning Object is provided in JSON format in the "lo" param. The different data that can be included for the Learning Object are listed in the table 'Learning Object Data'. | 
+| `PUT /los/:id` | The LOEP instance provides new information about the Learning Object whose identifier in the application is _:id_. All the information about the Learning Object is provided in JSON format in the "lo" param. The different data that can be included for the Learning Object in this param are listed in the table 'Learning Object Data'. | 
 
 ## Learning Object Data
 
