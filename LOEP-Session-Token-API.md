@@ -28,9 +28,11 @@ The following table summarizes the methods offered by the API:
 
 ## Session Token Data
 
+All fields are optional.  
+
 | Field        | Description |
 |:-------------|:-------------|
+| action | The action for which the session token is requested. Possible values: "all", "evaluate", and "showchart". **Default value is "all"**. The "evaluate" action allows to perform an evaluation of a Learning Object. The "showchart" action allows to display the results of the evaluations of a Learning Object through charts. The "all" action allows to perform any of the above actions. |
 | repository | Name of the application (as registered in LOEP) that requests the session token. |
-| action | The action for which the session token is requested. Possible values: "all", "evaluate", and "showchart". Default value is "all". The "evaluate" action allows to perform an evaluation of a Learning Object. The "showchart" action allows to display the results of the evaluations of a Learning Object through charts. The "all" action allows to perform any of the above actions. |
 | lo_id_repository | Identifier within the application of the Learning Object over which the action (evaluate/showchart) can be performed. For instance, if _action_ is "evaluate" and the _lo_id_repository_ field is provided, this session token will only allow to perform evaluations of the Learning Object with such identifier. |
 | evmethod_name | Name of the evaluation model for which the action is allowed. For instance, if _action_ is "evaluate" and _evmethod_name_ is wblts, this session token will only allow to perform evaluations for the WBLT-S evaluation model. This field can be combined with the _lo_id_repository_ field.|
