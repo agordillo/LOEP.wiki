@@ -99,3 +99,5 @@ A set of parameters need to be included in the `http(s)://domain/los/loId/repres
 | "WBLT-S" | wblts |
 | "WBLT-T" | wblt |
 | "SUS" | sus |
+| "Metadata Quality" | metadata |
+| "Interaction Quality" | qinteraction |
