@@ -24,29 +24,31 @@ The API should only offer one method:
 
 ## Learning Object Data
 
-The different data that can be specified when registering a Learning Object in LOEP are documented in the [LOEP Learning Object API page](https://github.com/agordillo/LOEP/wiki/LOEP-Learning-Object-API). All these data are provided by LOEP for each Learning Object. Besides, new fields for the Learning Objects are provided by LOEP in the LOEP Callback API. This new fields are listed in the table shown below.
+The different data that can be specified when registering a Learning Object in LOEP are documented in the [page of the LOEP Learning Object API](https://github.com/agordillo/LOEP/wiki/LOEP-Learning-Object-API). All these data are provided by LOEP for each Learning Object. Besides, new fields for the Learning Objects are provided by LOEP in the notifications sent thorugh the LOEP Callback API. These new fields are listed in the table shown below.
 
 | Field        | Description |
 |:-------------|:-------------|
-| id | Identifier of the Learning Object in the LOEP instance |
-| created_at | Date in which the Learning Object was registered in LOEP |
-| updated_at | Date in which the Learning Object was last updated in LOEP |
+| id | Identifier of the Learning Object in the LOEP instance. |
+| created_at | Date in which the Learning Object was registered in LOEP. |
+| updated_at | Date in which the Learning Object was last updated in LOEP. |
 
-Besides, for each evaluation model with name _evName_, the following fields are provided:
-
-| Field        | Description |
-|:-------------|:-------------|
-| Evaluations with _evName_ | The total number of evaluations of the Learning Object performed according to the evaluation model _evName_. |
-| Completed Evaluations with _evName_ | The total number of completed evaluations (i.e. of all criteria) of the Learning Object performed according to the evaluation model _evName_. |
-| _evName_ itemN | Score of the N-th item of type "integer" of the evaluation model _evName_ given to the Learning Object. |
-| _evName_ ditemN| Score of the N-th item of type "decimal" of the evaluation model _evName_ given to the Learning Object. |
-| Assignments with _evName_ | The total number of assignments created to evaluate the Learning Object according to the evaluation model _evName_. |
-| Completed assignments with _evName_ | The number of assignments created to evaluate the Learning Object according to the evaluation model _evName_ that have been completed. |
-| Pending assignments with _evName_ | The number of assignments created to evaluate the Learning Object according to the evaluation model _evName_ that have not been completed. |
-| Rejected assignments with _evName_ | The number of assignments created to evaluate the Learning Object according to the evaluation model _evName_ that have been rejected. |
-
-Besides, for each metric with name _mName_, the following fields are provided:
+Besides, for each evaluation model with key _evKey_, the following fields are provided.
+The corresponding key for each evaluation model can be found at the page [Available Evaluation Models in LOEP](https://github.com/agordillo/LOEP/wiki/Available-Evaluation-Models).
 
 | Field        | Description |
 |:-------------|:-------------|
-| Metric Score: _mName_ | The score calculated according to the metric _mName_ for the Learning Object. |
+| Evaluations with _evName_ | The total number of evaluations of the Learning Object performed according to the evaluation model _evKey_. |
+| Completed Evaluations with _evName_ | The total number of completed evaluations (i.e. of all criteria) of the Learning Object performed according to the evaluation model _evKey_. |
+| _evName_ itemN | Score of the N-th item of type "integer" of the evaluation model _evKey_ given to the Learning Object. |
+| _evName_ ditemN| Score of the N-th item of type "decimal" of the evaluation model _evKey_ given to the Learning Object. |
+| Assignments with _evKey_ | The total number of assignments created to evaluate the Learning Object according to the evaluation model _evKey_. |
+| Completed assignments with _evKey_ | The number of assignments created to evaluate the Learning Object according to the evaluation model _evKey_ that have been completed. |
+| Rejected assignments with _evKey_ | The number of assignments created to evaluate the Learning Object according to the evaluation model _evKey_ that have been rejected. |
+| Pending assignments with _evKey_ | The number of assignments created to evaluate the Learning Object according to the evaluation model _evKey_ that have not been rejected but have not been completed yet. |
+
+Besides, for each metric with key _mKey_, the following fields are provided.
+The corresponding key for each metric can be found at the page [Available Quality Metrics in LOEP](https://github.com/agordillo/LOEP/wiki/Available-Quality-Metrics).
+
+| Field        | Description |
+|:-------------|:-------------|
+| Metric Score: _mName_ | The score calculated according to the metric _mKey_ for the Learning Object. |
