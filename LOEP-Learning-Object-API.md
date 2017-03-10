@@ -42,8 +42,8 @@ The following table summarizes the methods offered by the API:
 | description | Description of the Learning Object. |
 | tag_list | A list of keywords for the Learning Object. |
 | lanCode | The language code of the Learning Object. Possible values: "en", "es", "de", "nl", "hu", "fr", "it", and "lanot" (for other languages).|
-| lotype | A string containing the type of the Learning Object (e.g. "slideshow"). |
-| technology | A string containing the techhnology in which the Learning Object has been developed (e.g. "html"). |
+| lotype | A string indicating the type of the Learning Object (e.g. "slideshow"). |
+| technology | A string indicating the techhnology in which the Learning Object has been developed (e.g. "html"). |
 | interactions | Learning analytics obtained from the interactions of the Learning Object. These data are represented according to the data model shown in the table 'Learning Object Interaction Data'. |
 | hasText | "1" if the Learning Object contains text, "0" otherwise. |
 | hasImages | "1" if the Learning Object contains images, "0" otherwise. |
