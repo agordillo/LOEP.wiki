@@ -20,11 +20,11 @@ The API should only offer one method:
 
 | Request      | Description |
 |:-------------|:-------------|
-| `PUT /los/:id` | The LOEP instance provides new information about the Learning Object whose identifier in the application is _:id_. All the information about the Learning Object is provided in JSON format in the "lo" param. The different data that can be included for the Learning Object in this param are listed in the table 'Learning Object Data'. | 
+| `PUT /los/:id` | The LOEP instance provides new information about the Learning Object whose identifier in the application is _:id_. All the information about the Learning Object is provided in JSON format in the "lo" param. The different data that can be included for the Learning Object in this param are listed in the section 'Learning Object Data' shown below. | 
 
 ## Learning Object Data
 
-The different data that can be specified when registering a Learning Object in LOEP are documented in the [page of the LOEP Learning Object API](https://github.com/agordillo/LOEP/wiki/LOEP-Learning-Object-API). All these data are provided by LOEP for each Learning Object. Besides, new fields for the Learning Objects are provided by LOEP in the notifications sent thorugh the LOEP Callback API. These new fields are listed in the table shown below.
+The different data that can be specified when registering a Learning Object in LOEP are documented in the [page of the LOEP Learning Object API](https://github.com/agordillo/LOEP/wiki/LOEP-Learning-Object-API). All these data are provided by LOEP for each Learning Object. Besides, new fields for the Learning Objects are provided by LOEP in the notifications sent thorugh the LOEP Callback API. These new fields are listed in the tables shown below.
 
 | Field        | Description |
 |:-------------|:-------------|
