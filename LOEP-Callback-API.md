@@ -36,14 +36,14 @@ Besides, for each evaluation model with name _evName_, the following fields are 
 
 | Field        | Description |
 |:-------------|:-------------|
-| Assignments with _evName_ | The total number of assignments created to evaluate the Learning Object according to the evaluation model _evName_. |
-| Completed assignments with _evName_ | The number of assignments created to evaluate the Learning Object according to the evaluation model _evName_ that have been completed. |
-| Pending assignments with _evName_ | The number of assignments created to evaluate the Learning Object according to the evaluation model _evName_ that have not been completed. |
-| Rejected assignments with _evName_ | The number of assignments created to evaluate the Learning Object according to the evaluation model _evName_ that have been rejected. |
 | Evaluations with _evName_ | The total number of evaluations of the Learning Object performed according to the evaluation model _evName_. |
 | Completed Evaluations with _evName_ | The total number of completed evaluations (i.e. of all criteria) of the Learning Object performed according to the evaluation model _evName_. |
 | _evName_ itemN | Score of the N-th item of type "integer" of the evaluation model _evName_ given to the Learning Object. |
 | _evName_ ditemN| Score of the N-th item of type "decimal" of the evaluation model _evName_ given to the Learning Object. |
+| Assignments with _evName_ | The total number of assignments created to evaluate the Learning Object according to the evaluation model _evName_. |
+| Completed assignments with _evName_ | The number of assignments created to evaluate the Learning Object according to the evaluation model _evName_ that have been completed. |
+| Pending assignments with _evName_ | The number of assignments created to evaluate the Learning Object according to the evaluation model _evName_ that have not been completed. |
+| Rejected assignments with _evName_ | The number of assignments created to evaluate the Learning Object according to the evaluation model _evName_ that have been rejected. |
 
 Besides, for each metric with name _mName_, the following fields are provided:
 
