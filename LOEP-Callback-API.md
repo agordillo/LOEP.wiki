@@ -37,10 +37,10 @@ The corresponding key for each evaluation model can be found at the page [Availa
 
 | Field        | Description |
 |:-------------|:-------------|
-| Evaluations with _evName_ | The total number of evaluations of the Learning Object performed according to the evaluation model _evKey_. |
-| Completed Evaluations with _evName_ | The total number of completed evaluations (i.e. of all criteria) of the Learning Object performed according to the evaluation model _evKey_. |
-| _evName_ itemN | Score of the N-th item of type "integer" of the evaluation model _evKey_ given to the Learning Object. |
-| _evName_ ditemN| Score of the N-th item of type "decimal" of the evaluation model _evKey_ given to the Learning Object. |
+| Evaluations with _evKey_ | The total number of evaluations of the Learning Object performed according to the evaluation model _evKey_. |
+| Completed Evaluations with _evKey_ | The total number of completed evaluations (i.e. of all criteria) of the Learning Object performed according to the evaluation model _evKey_. |
+| _evKey_ itemN | Score of the N-th item of type "integer" of the evaluation model _evKey_ given to the Learning Object. |
+| _evKey_ ditemN| Score of the N-th item of type "decimal" of the evaluation model _evKey_ given to the Learning Object. |
 | Assignments with _evKey_ | The total number of assignments created to evaluate the Learning Object according to the evaluation model _evKey_. |
 | Completed assignments with _evKey_ | The number of assignments created to evaluate the Learning Object according to the evaluation model _evKey_ that have been completed. |
 | Rejected assignments with _evKey_ | The number of assignments created to evaluate the Learning Object according to the evaluation model _evKey_ that have been rejected. |
