@@ -36,7 +36,7 @@ The output of the task should be something like this:
 
 ```bash
 Generating new metric
-The model was created in /home/user/workspace/LOEP/app/models/metrics/my_sus_score.rb
+The model was created in /home/user/workspace/LOEP/app/models/metrics/my_sus.rb
 The metric was succesfully generated
 {"created_at":"2016-04-10T16:49:36Z","id":18,"name":"My SUS","updated_at":"2016-04-10T16:49:36Z"}
 ``` 
@@ -47,16 +47,16 @@ After executing the _generate:metric_ task a new file corresponding to the metri
 For instance, after executing _bundle exec rake generate:metric["My SUS","SUS"]_ the following file is automatically generated:  
 
 ```bash
-app/models/metrics/my_sus_score.rb
+app/models/metrics/my_sus.rb
 ``` 
 
-Next we need to customize this file (i.e. the metric class). The default content of the file (app/models/metrics/my_sus_score.rb in the example of this guide) should be something like this:  
+Next we need to customize this file (i.e. the metric class). The default content of the file (app/models/metrics/my_sus.rb in the example of this guide) should be something like this:  
 
 ```bash
 # encoding: utf-8
 
-class Metrics::My_sus_score < Metric
-  #this is for Metrics with type=My_sus_score
+class Metrics::My_sus < Metric
+  #this is for Metrics with type=My_sus
   #Override methods here
 
   def self.getLoScore(evData)
@@ -112,8 +112,8 @@ This common metric (Arithmetic Mean Metric) is provided in the Metrics::AM class
 ```bash
 # encoding: utf-8
 
-class Metrics::My_sus_score < Metrics::AM
-  #this is for Metrics with type=My_sus_score
+class Metrics::My_sus < Metrics::AM
+  #this is for Metrics with type=My_sus
 
   def self.getLoScore(evData)
     super
