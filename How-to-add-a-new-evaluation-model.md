@@ -220,11 +220,11 @@ Next is displayed the method provided by the LORI evaluation method (in the Eval
 ```
 In this case the module just call _super_ (i.e. the _representationData_ method of the parent class) indicating the metric that should be used to calculate the global score in the radar chart. If no metric is specified, LOEP will use any metric available for the evaluation model.  
 
-We can override this method and define a completely new chart. For instance, the following method is used in the SUS model in order to represent the Global SUS Score using a bar chart:  
+We can override this method and define a completely new chart. For instance, the following method is used in the SUS model in order to represent the Global SUS using a bar chart:  
 ```bash
   def self.representationData(lo)
     evmethod = Evmethod.find_by_module(self.name)
-    metric = Metric.find_by_name("Global SUS Score")
+    metric = Metric.find_by_name("Global SUS")
     return if metric.nil?
 
     loSUSscore = lo.scores.find_by_metric_id(metric.id)
@@ -239,7 +239,7 @@ We can override this method and define a completely new chart. For instance, the
     representationData
   end
 ```  
-Notice that we should have the "Global SUS Score" metric to use this representation.  
+Notice that we should have the "Global SUS" metric to use this representation.  
   
 If we want to disable all the graphs for an evaluation method, we should define the _self.representationData_ method in its module class and return the _nil_ value:  
 
