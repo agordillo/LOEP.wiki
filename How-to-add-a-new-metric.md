@@ -16,14 +16,14 @@
 The first step to add a new metric is execute the following task:  
 
 ```bash
-bundle exec rake generate:metric["metricName","evMethodNames","moduleName"]
+bundle exec rake generate:metric["metricName","evModelNames","moduleName"]
 ```  
 Specifying the following parameters:  
 
 | Param         | Description |
 |:-------------:|:-------------|
 | _metricName_    | The name of the metric. It can be any alphanumeric string. Mandatory. |
-| _evMethodNames_    | The names of the evaluation models (separated by commas) of the metric. Usually one model needs to be specified, but metrics based on several evaluation models are also allowed. Mandatory. |
+| _evModelNames_    | The names of the evaluation models (separated by commas) of the metric. Usually one model needs to be specified, but metrics based on several evaluation models are also allowed. Mandatory. |
 | _moduleName_    | This param is optional. Allows to specify the name of the internal Rails class that will handle the metric. By default is obtained based on the _metricName_ param.  |
 
 Thereby, if we want to add a new metric called "My SUS" that is based on the SUS evaluation model, we should execute the following:  
