@@ -18,16 +18,16 @@
 The first step to add a new evaluation model is execute the following task:  
 
 ```bash
-bundle exec rake generate:evmethod["methodName","multiple","automatic","moduleName"]
+bundle exec rake generate:evmethod["modelName","multiple","automatic","moduleName"]
 ```  
 Specifying the following parameters:  
 
 | Param         | Description |
 |:-------------:|:-------------|
-| _methodName_    | The name of the evaluation model. It can be any alphanumeric string. Mandatory. If the name has an irregular plural (e.g. ends with a 's') it is also necessary to <a href="#inflection_rule">create an inflection rule</a>. |
+| _modelName_    | The name of the evaluation model. It can be any alphanumeric string. Mandatory. If the name has an irregular plural (e.g. ends with a 's') it is also necessary to <a href="#inflection_rule">create an inflection rule</a>. |
 | _multiple_    | If "true" the model will accept several evaluations of the same Learning Object from a single user. Otherwise, a user will be able to evaluate a Learning Object only once. Default value is "false".  |
 | _automatic_    | Set this param to "true" to indicate that the model does not require human intervention and that can perform the quality evauations in an automatic way. Default value is "false".  |
-| _moduleName_    | This param is optional. Allows to specify the name of the internal Rails class that will handle the evaluations of the model. By default is obtained based on the _methodName_ param.  |
+| _moduleName_    | This param is optional. Allows to specify the name of the internal Rails class that will handle the evaluations of the model. By default is obtained based on the _modelName_ param.  |
 
 Thereby, if we want to add a new evaluation model called "SUS" that only allows one evaluation per user and that is not automatic, we should <a href="#inflection_rule">add an inflection rule</a> and execute the following:  
 
@@ -42,10 +42,10 @@ bundle exec rake generate:evmethod["SUS"]
 The output of the task should be something like this:  
 
 ```bash
-Generating new evaluation method
+Generating new evaluation model
 The model was created in /home/user/workspace/LOEP/app/models/evaluations/sus.rb
 The controller was created in /home/user/workspace/LOEP/app/controllers/evaluations/suses_controller.rb
-The evaluation method was succesfully generated
+The evaluation model was succesfully generated
 {"allow_multiple_evaluations":false,"automatic":false,"id":24,"module":"Evaluations::Sus","name":"SUS"}
 ``` 
 
@@ -204,14 +204,14 @@ LOEP also provides some features for facilitating the client validation in the w
 
 ## <a name="charts">Charts and graphs</a>  
 
-LOEP provides several types of charts and graphs for summarizing the results of the evaluations of the different evaluations methods. These same graphs are also used when comparing the evaluations of different Learning Objects and to represent the aggregated statistics. An example is displayed below:  
+LOEP provides several types of charts and graphs for summarizing the results of the evaluations of the different evaluations models. These same graphs are also used when comparing the evaluations of different Learning Objects and to represent the aggregated statistics. An example is displayed below:  
 
 [[/images/LOEPChart.png]]    
 
 By default a radar chart will be generated showing the average rate for each numeric item. Items will be obtained from the _self.getItems_ method of the module class. If the model has less than three items, a bar chart will be used automatically instead of the radar chart. The default engine for generating the charts and graphs is Rgraph ([http://www.rgraph.net](http://www.rgraph.net)).  
 
 We can customize the graph through the _self.representationData_ method of the module class.  
-Next is displayed the method provided by the LORI evaluation method (in the Evaluations::Lori class):  
+Next is displayed the method provided by the LORI evaluation model (in the Evaluations::Lori class):  
 
 ```bash
   def self.representationData(lo)
@@ -241,7 +241,7 @@ We can override this method and define a completely new chart. For instance, the
 ```  
 Notice that we should have the "Global SUS" metric to use this representation.  
   
-If we want to disable all the graphs for an evaluation method, we should define the _self.representationData_ method in its module class and return the _nil_ value:  
+If we want to disable all the graphs for an evaluation model, we should define the _self.representationData_ method in its module class and return the _nil_ value:  
 
 ```bash
   def self.representationData(lo,metric=nil)
