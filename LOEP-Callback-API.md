@@ -41,8 +41,8 @@ The corresponding key for each evaluation model can be found at the page [Availa
 | Completed Evaluations with _evKey_ | The total number of completed evaluations (i.e. of all criteria) of the Learning Object performed according to the evaluation model _evKey_. |
 | _evKey_ itemN | Score of the N-th item of type "integer" of the evaluation model _evKey_ given to the Learning Object. |
 | _evKey_ ditemN| Score of the N-th item of type "decimal" of the evaluation model _evKey_ given to the Learning Object. |
-| _evKey_ sitemN| An array of values given to the Learning Object for the N-th item of type "string" of the evaluation model _evKey_ . |
-| _evKey_ titemN| An array of values given to the Learning Object for the N-th item of type "text" of the evaluation model _evKey_ . |
+| _evKey_ sitemN| An array of values given to the Learning Object for the N-th item of type "string" of the evaluation model _evKey_. |
+| _evKey_ titemN| An array of values given to the Learning Object for the N-th item of type "text" of the evaluation model _evKey_. |
 | _evKey_ comments| An array of comments given to the Learning Object for the evaluation model _evKey_ . |
 | Assignments with _evKey_ | The total number of assignments created to evaluate the Learning Object according to the evaluation model _evKey_. |
 | Completed assignments with _evKey_ | The number of assignments created to evaluate the Learning Object according to the evaluation model _evKey_ that have been completed. |
