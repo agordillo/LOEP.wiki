@@ -205,7 +205,7 @@ The credentials for the admin user will be: email 'admin@loep.com' and password 
 Optionally, you may populate the database with random data by executing the following command:  
 
 ```bash
- bundle exec rake db:populate
+ bundle exec rake db:populate:install
 ```  
 
 
