@@ -194,7 +194,7 @@ bundle exec rake db:migrate
 You must execute the following command in order to populate the database with essential data. 
 
 ```bash
-bundle exec rake db:install
+bundle exec rake db:populate:install
 ```  
 
 After this, your local LOEP instance will be ready for development.  
@@ -205,7 +205,7 @@ The credentials for the admin user will be: email 'admin@loep.com' and password 
 Optionally, you may populate the database with random data by executing the following command:  
 
 ```bash
- bundle exec rake db:populate:install
+ bundle exec rake db:populate:reload
 ```  
 
 
