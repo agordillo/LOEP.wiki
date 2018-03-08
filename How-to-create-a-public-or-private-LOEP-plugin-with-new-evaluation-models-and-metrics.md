@@ -69,3 +69,5 @@ Finally, in order to use the new evaluation model and metric created, they shoul
 
 The evaluation models and metrics can be customized as indicated in the sections [How to add a new evaluation model](https://github.com/agordillo/LOEP/wiki/How-to-add-a-new-evaluation-model) and [How to add a new metric](https://github.com/agordillo/LOEP/wiki/How-to-add-a-new-metric). A full example of a plugin that provides a new evaluation model and a metric is provided in the /loep_plugins/loep_stars folder. A private version of this same plugin provided as a single ZIP file is provided at /extras/loep_stars_private.zip.  
 
+To allow the plugin to be succesfully installed in new LOEP instances, a task named _pluginName:install_ should be provided in order to populate the database with all required data. For example, in the case of a plugin that provides a new evaluation model and a new metric, this task should create the database instances for both the model and the metric. An example of this kind of tasks can be found at the loep_plugins/loep_stars/lib/tasks/loep_stars_tasks.rake file.
+
