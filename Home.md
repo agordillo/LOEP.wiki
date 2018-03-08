@@ -11,6 +11,7 @@ LOEP (Learning Object Evaluation Platform) is an open source web platform develo
 * [Available Quality Metrics](https://github.com/agordillo/LOEP/wiki/Available-Quality-Metrics)
 * [How to add a new evaluation model](https://github.com/agordillo/LOEP/wiki/How-to-add-a-new-evaluation-model)
 * [How to add a new metric](https://github.com/agordillo/LOEP/wiki/How-to-add-a-new-metric)  
+* [How to create a public or private LOEP plugin with new evaluation models and metrics](https://github.com/agordillo/LOEP/wiki/How-to-create-a-public-or-private-LOEP-plugin-with-new-evaluation-models-and-metrics)
 * [LOEP Learning Object API](https://github.com/agordillo/LOEP/wiki/LOEP-Learning-Object-API)  
 * [LOEP Session Token API](https://github.com/agordillo/LOEP/wiki/LOEP-Session-Token-API)  
 * [LOEP Callback API](https://github.com/agordillo/LOEP/wiki/LOEP-Callback-API)  
