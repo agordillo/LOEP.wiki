@@ -67,6 +67,5 @@ bundle exec rake generate:metric["Starp Metric","Starp",,"loep_stars_private"]
 ``` 
 Finally, in order to use the new evaluation model and metric created, they should be enabled in the [application_config.yml file](https://github.com/agordillo/LOEP/wiki/Setting-up-a-LOEP-instance:-The-application_config.yml-file): "Starp" should be added to the _evmethods_ key and "Starp Metric" should be added to the _metrics_ key.  
 
-
-
+The evaluation models and metrics can be customized as indicated in the sections [How to add a new evaluation model](https://github.com/agordillo/LOEP/wiki/How-to-add-a-new-evaluation-model) and [How to add a new metric](https://github.com/agordillo/LOEP/wiki/How-to-add-a-new-metric). A full example of a plugin that provides a new evaluation model and a metric is provided in the /loep_plugins/loep_stars folder. A private version of this same plugin provided as a single ZIP file is provided at /extras/loep_stars_private.zip.  
 
