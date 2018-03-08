@@ -39,5 +39,5 @@ To enable this service, you should get a public and private key from https://www
 
 | Key           | Description |
 |:-------------:|:-------------|
-| recaptcha[public_key]      | Public key obtained from https://www.google.com/recaptcha |
-| recaptcha[private_key]      | Private key obtained from https://www.google.com/recaptcha |
+| recaptcha[public_key]      | Site key obtained from https://www.google.com/recaptcha |
+| recaptcha[private_key]      | Secret key obtained from https://www.google.com/recaptcha |
