@@ -36,4 +36,6 @@ LOEP plugins can be used to provide new evaluations models and/or metrics. <a hr
   
 ## <a name="plugin_new_models_metrics">How to add new evaluation models and metrics to a LOEP plugin</a>
 
-Coming soon...
+As explained in other sections of the wiki, LOEP allows to define new [evaluation models](https://github.com/agordillo/LOEP/wiki/How-to-add-a-new-evaluation-model) as well as [metrics](https://github.com/agordillo/LOEP/wiki/How-to-add-a-new-metric). Instead of defining these models or metrics in the core system, it is possible to define them as plugins. This approach can be useful in some situations, for instance, for adding support to private evaluation models and metrics, or to provide a set of evaluation models and metrics packaged in a single ZIP file.
+
+
