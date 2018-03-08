@@ -192,8 +192,11 @@ The _self.getFormOptions_ method in the module class allow to define some extra 
 
 | Option         | Description |
 |:-------------:|:-------------|
-| _scaleLegend_    | The text to be displayed in the items of type integer at the ends of the scale on the web forms. Default values are _"Low"_ and _"High"_. Likert scales can use the _I18n.t("forms.evmethod.low_likert")_ and _I18n.t("forms.evmethod.high_likert")_ values. | 
+| _scaleLegend_    | The text to be displayed in the items of type integer at the end of the scale on the web forms. Default values are _"Low"_ and _"High"_. Likert scales can use the _I18n.t("forms.evmethod.low_likert")_ and _I18n.t("forms.evmethod.high_likert")_ values. | 
 | _explicitSkipAnswer_    | Disabled by default. If defined allows to include an option to explicitly skip or left in blank an item. | 
+| _contexts_    | Enabled by default. If false disables the context block in the web forms. | 
+| _comments_    | Enabled by default. If false disables the comments block in the web forms. |
+| _global_score_    | Enabled by default. If false disables the global score block in the web forms. |
 
 #### Use custom web forms  
 
