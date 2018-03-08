@@ -29,9 +29,11 @@ By default, the created plugin located at /loep_plugins/_pluginName_ will not be
 !loep_plugins/pluginName
 ```  
 Finally, you can specify different settings for the plugin in the following files located at /loep_plugins/_pluginName_: README.rdoc and _pluginName_.gemspec. By default a file called MIT-LICENSE is created at the root of the plugin path. You are free to remove such a file and specify the license you want in the README.rdoc file. If you remove the MIT-LICENSE file, remove also the reference to the file included in the _pluginName_.gemspec file.  
+&nbsp;  
+LOEP plugins can be used to provide new evaluations models and/or metrics. <a href="#plugin_new_models_metrics">Next section</a> explains how to do that. Besides, since LOEP plugins are Rails engines, they can be used to provide new features or to override original features. You can check [this guide](http://guides.rubyonrails.org/engines.html) for further information.  
+
 ##    
   
-
 ## <a name="plugin_new_models_metrics">How to add new evaluation models and metrics to a LOEP plugin</a>
 
 Coming soon...
