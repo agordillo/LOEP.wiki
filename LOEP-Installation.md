@@ -63,7 +63,7 @@ git clone git@github.com:agordillo/LOEP.git
 
 &nbsp;    
 
-##<a name="packages">Required packages</a>
+## <a name="packages">Required packages</a>
 
 The following packages should be installed.  
 ```bash
@@ -80,7 +80,7 @@ bundle install
  
 &nbsp;   
 
-##<a name="set_up_loep">Set up the LOEP instance</a>
+## <a name="set_up_loep">Set up the LOEP instance</a>
 To start the LOEP application you need to set up the LOEP instance.  
 First off, you must copy the file **/config/application_config.yml.example** to config/application_config.yml.  
 
@@ -131,7 +131,7 @@ If you are interested in the different options that can be specified in the appl
 
 &nbsp;   
   
-##<a name="database">Database with MySQL</a>
+## <a name="database">Database with MySQL</a>  
 LOEP uses MySQL as database management system.  
 First off, you should install mysql and the mysql ruby library.
 ```bash
