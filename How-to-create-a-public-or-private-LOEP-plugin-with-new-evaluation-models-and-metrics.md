@@ -36,6 +36,37 @@ LOEP plugins can be used to provide new evaluations models and/or metrics. <a hr
   
 ## <a name="plugin_new_models_metrics">How to add new evaluation models and metrics to a LOEP plugin</a>
 
-As explained in other sections of the wiki, LOEP allows to define new [evaluation models](https://github.com/agordillo/LOEP/wiki/How-to-add-a-new-evaluation-model) as well as [metrics](https://github.com/agordillo/LOEP/wiki/How-to-add-a-new-metric). Instead of defining these models or metrics in the core system, it is possible to define them as plugins. This approach can be useful in some situations, for instance, for adding support to private evaluation models and metrics, or to provide a set of evaluation models and metrics packaged in a single ZIP file.
+As explained in other sections of the wiki, LOEP allows to define new [evaluation models](https://github.com/agordillo/LOEP/wiki/How-to-add-a-new-evaluation-model) as well as [metrics](https://github.com/agordillo/LOEP/wiki/How-to-add-a-new-metric). Instead of defining these models or metrics in the core system, it is possible to define them as plugins. This approach can be useful in some situations, for instance, for adding support to private evaluation models and metrics, or to provide a set of evaluation models and metrics packaged in a single ZIP file. This guide explains how to create a plugin and define in it an evaluation model and a metric.  
+
+After creating a plugin following the <a name="create_plugin">previous instructions<a/>, it is possible to create evaluation models and metrics for the plugin with the tasks _generate:evmethod_ and _generate:metric_ as indicated in the sections [How to add a new evaluation model](https://github.com/agordillo/LOEP/wiki/How-to-add-a-new-evaluation-model) and [https://github.com/agordillo/LOEP/wiki/How-to-add-a-new-metric](How to add a new metric), but adding an extra parameter indicating the name of the plugin.  
+
+Thereby, in order to create a new evaluation model, instead of using:  
+```bash
+bundle exec rake generate:evmethod["modelName","multiple","automatic","moduleName"]
+```  
+as indicated in the [How to add a new evaluation model](https://github.com/agordillo/LOEP/wiki/How-to-add-a-new-evaluation-model) section, we should use:  
+```bash
+bundle exec rake generate:evmethod["modelName","multiple","automatic","moduleName","pluginName"]
+```   
+For instance, to create an evaluation model called "Starp" in a plugin termed "loep_stars_private" the following  command should be executed:  
+```bash
+bundle exec rake generate:evmethod["Starp","false","false",,"loep_stars_private"]
+``` 
+
+Similarly, in order to create a new metric, instead of using:  
+```bash
+bundle exec rake generate:metric["metricName","evModelNames","moduleName"]
+```  
+as indicated in the [How to add a new metric](https://github.com/agordillo/LOEP/wiki/How-to-add-a-new-metric) section, we should use:  
+```bash
+bundle exec rake generate:metric["metricName","evModelNames","moduleName","pluginName"]
+```   
+For instance, to create a metric called "Starp Metric" in a plugin termed "loep_stars_private" the following  command should be executed:  
+```bash
+bundle exec rake generate:metric["Starp Metric","Starp",,"loep_stars_private"]
+``` 
+Finally, in order to use the new evaluation model and metric created, they should be enabled in the [application_config.yml file](https://github.com/agordillo/LOEP/wiki/Setting-up-a-LOEP-instance:-The-application_config.yml-file): "Starp" should be added to the _evmethods_ key and "Starp Metric" should be added to the _metrics_ key.  
+
+
 
 
