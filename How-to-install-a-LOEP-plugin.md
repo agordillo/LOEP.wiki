@@ -1,0 +1,3 @@
+# How to install a LOEP plugin
+
+Coming soon...
