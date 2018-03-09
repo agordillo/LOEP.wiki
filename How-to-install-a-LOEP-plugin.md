@@ -7,7 +7,7 @@ First off, we need to download the plugin. A LOEP plugin is expected to be provi
 ## 2. Extract the ZIP file
 
 We need to extract the ZIP file and move the extracted folder to the /loep_plugins/ folder of the LOEP application.  
-For a LOEP production instance, the folder should be moved to a folder named "private_plugins" placed at the shared path. Then, the plugin should be added in the _ private_plugins_ key of the corresponding deploy xml file. 
+For a LOEP production instance, the folder should be moved to a folder named "private_plugins" placed at the shared path. Then, the plugin should be added in the _private_plugins_ key of the corresponding deploy xml file. 
 
 
 ## 3. Enable the plugin
