@@ -10,8 +10,8 @@
 | LOEM Arithmetic Mean | _"LOEM Arithmetic Mean"_ | Arithmetic mean for the LOEM evaluation model. |
 | WBLT-S Arithmetic Mean | _"WBLT-S Arithmetic Mean"_ | Arithmetic mean for the WBLT-S evaluation model. |
 | WBLT-T Arithmetic Mean | _"WBLT-T Arithmetic Mean"_ | Arithmetic mean for the WBLT-T evaluation model. |
-| UNE 71362 Student Arithmetic Mean | _"UNE 71362 Student AM"_ | Arithmetic mean for the student profile of the UNE 71362 standard. |
-| UNE 71362 Teacher Arithmetic Mean | _"UNE 71362 Teacher AM"_ | Arithmetic mean for the teacher profile of the UNE 71362 standard. |
+| UNE 71362 Student Arithmetic Mean | _"UNE 71362 Student AM"_ | Arithmetic mean for the student profile of the UNE 71362 standard. In order to use this metric, the plugin 'loep_une71362' should be enabled. |
+| UNE 71362 Teacher Arithmetic Mean | _"UNE 71362 Teacher AM"_ | Arithmetic mean for the teacher profile of the UNE 71362 standard. In order to use this metric, the plugin 'loep_une71362' should be enabled. |
 | SUS | _"Global SUS"_ | It calculates the standardized score for the SUS (System Usability Scale) evaluation model in a [0,10] scale. |
 | LOM Metadata Quality | _"LOM Metadata Quality"_ | A global measure of the metadata quality taking into account the following criteria: Completeness, Coherence, Conformance, Consistency and Findability. |
 | LOM Completeness Metadata Quality | _"LOM Completeness Metadata Quality"_ | A metric that measures the completeness of the metadata. |  
