@@ -18,9 +18,9 @@ If we want new evaluation models or metrics provided by the plugin to be enabled
 
 ## 4. Install plugin
 
-Typically, plugins provide a task for populating the database with all required data. We must execute this task if provided:  
+In order to install the plugin we should execute the following command:  
 ```bash
-bundle exec rake pluginName:install
+bundle exec rake db:populate:install_plugins
 ```
 
 
